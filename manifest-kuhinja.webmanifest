@@ -1,0 +1,26 @@
+{
+  "id": "/vida-novi-sad/kuhinja",
+  "name": "Vida · Kuhinja",
+  "short_name": "Kuhinja",
+  "description": "Portal za kuhinju — Vida",
+  "lang": "sr",
+  "start_url": "/vida-novi-sad/kuhinja",
+  "scope": "/vida-novi-sad/kuhinja",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#161814",
+  "background_color": "#161814",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

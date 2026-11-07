@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/vida-novi-sad/sw.js', { scope: '/vida-novi-sad/' })})}
