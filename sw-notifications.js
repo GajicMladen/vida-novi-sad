@@ -18,10 +18,15 @@ const SHELL_TIMEOUT_MS = 3500
 /** The page from the network; the precached shell when the network is down or too slow to wait for. */
 async function freshOrShell(url, shell) {
   const cached = () => caches.match(shell, { ignoreSearch: true })
-  const network = fetch(url, { cache: 'no-store', credentials: 'same-origin' }).then((res) =>
-    // a navigation may not be answered with a redirected response: re-wrap it (same body, same status)
-    res.redirected ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers }) : res,
-  )
+  const network = fetch(url, { cache: 'no-store', credentials: 'same-origin' }).then((res) => {
+    // the host is down or broken: the cached shell is the better answer
+    if (res.status >= 500) throw new Error(`HTTP ${res.status}`)
+    // GitHub Pages answers the app's deep links (/korpa, /porudzbina/…) with its 404 page — which IS the app (404.html is a
+    // copy of index.html, scripts/tenant.mjs). Hand it on as the page it is, as the precached shell used to be.
+    const appShell = res.status === 404 && (res.headers.get('content-type') || '').includes('text/html')
+    // (and a navigation may not be answered with a redirected response: re-wrapping clears that too)
+    return appShell || res.redirected ? new Response(res.body, { status: appShell ? 200 : res.status, statusText: appShell ? 'OK' : res.statusText, headers: res.headers }) : res
+  })
   let timer
   const slow = new Promise((resolve) => {
     timer = setTimeout(() => resolve(null), SHELL_TIMEOUT_MS)
